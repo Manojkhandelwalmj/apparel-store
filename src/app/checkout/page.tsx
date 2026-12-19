@@ -72,7 +72,14 @@ export default function CheckoutPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        setErrorMsg(data.error || "Failed to place order. Please check details.");
+        const fieldError = data.details
+          ? Object.values(data.details).flat().find(Boolean)
+          : null;
+        setErrorMsg(
+          (fieldError as string) ||
+          data.error ||
+          "Failed to place order. Please check details."
+        );
         setSubmitting(false);
         return;
       }
@@ -313,11 +320,10 @@ export default function CheckoutPage() {
             </h2>
             <div className="mt-4 space-y-3">
               <label
-                className={`flex cursor-pointer items-start justify-between rounded-xl border p-4 transition ${
-                  paymentMethod === "razorpay"
+                className={`flex cursor-pointer items-start justify-between rounded-xl border p-4 transition ${paymentMethod === "razorpay"
                     ? "border-stone-900 bg-stone-50"
                     : "border-stone-200 hover:border-stone-400"
-                }`}
+                  }`}
               >
                 <div className="flex items-start gap-3">
                   <input
@@ -340,11 +346,10 @@ export default function CheckoutPage() {
               </label>
 
               <label
-                className={`flex cursor-pointer items-start justify-between rounded-xl border p-4 transition ${
-                  paymentMethod === "cod"
+                className={`flex cursor-pointer items-start justify-between rounded-xl border p-4 transition ${paymentMethod === "cod"
                     ? "border-stone-900 bg-stone-50"
                     : "border-stone-200 hover:border-stone-400"
-                }`}
+                  }`}
               >
                 <div className="flex items-start gap-3">
                   <input

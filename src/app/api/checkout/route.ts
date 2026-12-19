@@ -1,3 +1,4 @@
+import Razorpay from "razorpay";
 import { NextResponse } from "next/server";
 import { checkoutSchema } from "@/lib/validations/checkout";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -34,8 +35,9 @@ export async function POST(request: Request) {
       .single();
 
     if (settingsError || !settings) {
+      console.error("store_settings error:", settingsError);
       return NextResponse.json(
-        { error: "Unable to load store configuration." },
+        { error: `Unable to load store configuration: ${settingsError?.message || "Row missing"}` },
         { status: 500 }
       );
     }
