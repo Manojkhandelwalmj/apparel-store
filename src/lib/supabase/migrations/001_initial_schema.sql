@@ -220,3 +220,15 @@ GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT ON TABLE public.store_settings TO anon, authenticated;
 GRANT SELECT ON TABLE public.products TO anon, authenticated;
 GRANT SELECT ON TABLE public.product_variants TO anon, authenticated;
+
+-- ============================================================================
+-- GRANT PUBLIC READ PERMISSIONS
+-- ============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+GRANT ALL ON TABLE public.store_settings TO service_role;
+GRANT ALL ON TABLE public.products TO service_role;
+GRANT ALL ON TABLE public.product_variants TO service_role;
+GRANT ALL ON TABLE public.orders TO service_role;
+
+GRANT EXECUTE ON FUNCTION public.create_order_atomic TO service_role;
